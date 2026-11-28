@@ -12,7 +12,7 @@ const app = express();
 const allowedOrigins = (
   process.env.CORS_ORIGIN ||
   "http://localhost:5173",
-  "https://fronentajaia-lrqn3kif9-hina-murmes-projects.vercel.app"
+  "https://fronentajaia-lrqn3kif9-hina-murmes-projects.vercel.app/api"
 )
   .split(",")
   .map((origin) => origin.trim().replace(/\/$/, ""))
