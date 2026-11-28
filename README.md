@@ -1,29 +1,26 @@
-@"
 # Ajaia Docs Backend
 
-## Installation
+## Setup
 
-1. Install Node.js and MongoDB Atlas access.
-2. Install dependencies:
+1. Install Node.js and dependencies with `npm install`.
+2. Copy `.env.example` to `.env` and add your MongoDB URI and a JWT secret with at least 32 characters.
+3. Start the development server with `npm run dev`.
 
-   npm install
+The `.env` file contains private credentials. Do not commit it.
 
-3. Create a .env file using .env.example and configure your MongoDB connection string and required environment variables.
-4. Start the development server:
+## Folder guide
 
-   npm run dev
+- `config/`: database connection
+- `controllers/`: request handling and application logic
+- `middleware/`: authentication and error handling
+- `models/`: MongoDB data models
+- `routes/`: API paths connected to controllers
+- `utils/`: small shared helper functions
+- `server.js`: configures Express and starts the backend
 
-5. Run tests:
+## API paths
 
-   npm test
-
-## Deployment
-
-Deploy the backend as a Render Web Service.
-
-- Build Command: npm install
-- Start Command: npm start
-- Root Directory: Backend/server
-
-Configure environment variables in the Render dashboard. Never commit your .env file or database credentials.
-"@ | Set-Content README.md
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+- `/api/documents`

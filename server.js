@@ -1,8 +1,8 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-const mongoose = require("mongoose");
 
+const connectDB = require("./config/db");
 const authRoutes = require("./routes/auth");
 const documentRoutes = require("./routes/documents");
 const { errorHandler } = require("./middleware/errorHandler");
@@ -69,8 +69,7 @@ async function startServer() {
     );
   }
 
-  await mongoose.connect(process.env.MONGODB_URI);
-  console.log("MongoDB connected successfully");
+  await connectDB();
 
   const port = process.env.PORT || 5000;
 
