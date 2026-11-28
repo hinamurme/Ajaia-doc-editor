@@ -11,7 +11,7 @@ const app = express();
 
 const allowedOrigins = (
   process.env.CORS_ORIGIN ||
-  "https://fronentajaia-nine.vercel.app,http://localhost:5173"
+  "http://localhost:5173"
 )
   .split(",")
   .map((origin) => origin.trim().replace(/\/$/, ""))
@@ -19,15 +19,12 @@ const allowedOrigins = (
 
 app.use(
   cors({
-    origin(origin, callback) {
-      const isFrontendVercelDeployment =
-        /^https:\/\/fronentajaia(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(origin || "");
-
-      if (!origin || allowedOrigins.includes(origin) || isFrontendVercelDeployment) {
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
 
-      return callback(new Error("Origin is not allowed by CORS"));
+      return callback(new Error(`CORS blocked: ${origin}`));
     },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
