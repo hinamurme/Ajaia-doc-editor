@@ -12,7 +12,7 @@ const app = express();
 const allowedOrigins = (
   process.env.CORS_ORIGIN ||
   "http://localhost:5173",
-  "https://fronentajaia-lrqn3kif9-hina-murmes-projects.vercel.app/api"
+  "https://fronentajaia-lrqn3kif9-hina-murmes-projects.vercel.app"
 )
   .split(",")
   .map((origin) => origin.trim().replace(/\/$/, ""))
@@ -44,6 +44,10 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
+
+// Keep older frontend builds working while they update to the /api prefix.
+app.use("/auth", authRoutes);
+app.use("/documents", documentRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
