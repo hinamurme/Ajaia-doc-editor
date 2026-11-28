@@ -20,7 +20,10 @@ const allowedOrigins = (
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      const isFrontendVercelDeployment =
+        /^https:\/\/fronentajaia(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(origin || "");
+
+      if (!origin || allowedOrigins.includes(origin) || isFrontendVercelDeployment) {
         return callback(null, true);
       }
 
